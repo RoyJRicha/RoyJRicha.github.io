@@ -10,7 +10,8 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="portfolio.js" defer></script>
-  <script src="neural-glyph.js" defer></script>
+  <script src="resume-local.js" defer></script>
+  <script src="orchestration.js" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to content</a>
@@ -20,6 +21,9 @@
     </symbol>
     <symbol id="down" viewBox="0 0 24 24">
       <path d="M12 3v17m-7-7 7 7 7-7"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>
     </symbol>
     <symbol id="mail" viewBox="0 0 24 24">
       <rect x="2" y="4.5" width="20" height="15" rx="2.4"/>
@@ -34,6 +38,9 @@
     <symbol id="plus" viewBox="0 0 16 16">
       <path d="M8 1v14M1 8h14"/>
     </symbol>
+    <symbol id="cup" viewBox="0 0 24 24">
+      <path d="M6 3h12v5c0 4-2.5 7-6 7s-6-3-6-7ZM6 5H2v2c0 3 2 5 5 5m11-7h4v2c0 3-2 5-5 5m-5 3v5m-4 1h8"/>
+    </symbol>
   </svg>
 
   <header class="site-header">
@@ -44,6 +51,7 @@
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
+        <a href="#accomplishments">Accomplishments</a>
       </nav>
       <a class="pill contact-link" href="#contact">Get in touch <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
       <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu" hidden>
@@ -56,7 +64,10 @@
     <section class="intro" aria-labelledby="name">
       <div class="profile">
         <div class="eyebrow">
-          <span class="role">AI Engineer II</span>
+          <span class="portrait">
+            <img src="photos/roy-graduation.png" width="1280" height="847" alt="Roy Richa wearing his blue UC Irvine graduation stole">
+          </span>
+          <span class="role">AI Engineer II at Wayvia</span>
           <span class="location">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1 1 16 0Z"/>
@@ -66,9 +77,10 @@
           </span>
         </div>
         <h1 id="name">Roy Richa<span>.</span></h1>
-        <p class="bio">I build AI agents and data pipelines at <strong>Wayvia</strong>. I’m also pursuing a master’s in artificial intelligence at the <strong>University of Pennsylvania</strong>.</p>
+        <p class="bio">I build AI agents and data pipelines for retail. I’m also pursuing a master’s in artificial intelligence at the <strong>University of Pennsylvania</strong>.</p>
         <div class="actions">
           <a class="pill primary" href="#work">View work <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="resume" href="RoyRichaResume.pdf" download="RoyRichaResume.pdf">Download résumé <svg aria-hidden="true"><use href="#download"/></svg><span class="sr-only"> (PDF)</span></a>
           <div class="socials">
             <a href="https://github.com/RoyJRicha" aria-label="GitHub profile" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
             <a href="https://linkedin.com/in/royjricha" aria-label="LinkedIn profile" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
@@ -76,14 +88,17 @@
           </div>
         </div>
       </div>
-      <div class="sculpture">
-        <span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span>
-        <canvas id="neural-glyph" width="1120" height="864" aria-hidden="true"></canvas>
-        <button type="button" id="motion" class="circle" aria-label="Pause animation" hidden>
+      <figure class="sculpture">
+        <canvas id="orchestration" width="1120" height="864" aria-hidden="true"></canvas>
+        <button type="button" id="motion" class="circle" aria-label="Pause animation" aria-controls="orchestration" hidden>
           <svg class="pause" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5v10m6-10v10"/></svg>
           <svg class="play" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 4v12l10-6Z"/></svg>
         </button>
-      </div>
+        <figcaption>
+          <span class="agent-caption" aria-hidden="true">AI agent <span id="agent-cue"></span></span>
+          <span class="sr-only">An illustration of an AI agent workflow. An agent uses product data as context, calls a search tool, checks retailer evidence and returns a report.</span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="block" id="work" aria-labelledby="work-title">
@@ -100,11 +115,12 @@
           <a href="#visibility" class="case-link">
             <div class="cover lilac">
               <img src="visibility.svg" width="480" height="300" alt="">
-              <span class="circle"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
             </div>
             <div class="meta">Wayvia <span>/</span> AI search</div>
             <h3>Brand visibility in AI shopping</h3>
-            <p>Capturing and scoring ChatGPT and Gemini answers, with evidence viewers for over 170 brands.</p>
+            <p>I automated scoring for AI shopping answers and published evidence viewers for over 170 brands.</p>
+            <ul class="tags"><li>ChatGPT</li><li>Gemini</li></ul>
+            <span class="project-link">Read case study <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
           </a>
           <div class="case" id="visibility">
             <h4>Which brands appear in a shopping answer?</h4>
@@ -120,11 +136,12 @@
           <a href="#agents" class="case-link">
             <div class="cover mint">
               <img src="agents.svg" width="480" height="300" alt="">
-              <span class="circle"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
             </div>
             <div class="meta">Wayvia <span>/</span> Automation</div>
             <h3>AI agents for quality assurance</h3>
-            <p>Three production systems that brought QA and analysis tasks down to under five minutes each.</p>
+            <p>Three production systems brought QA and analysis tasks down to under five minutes each.</p>
+            <ul class="tags"><li>Gemini Computer Use</li><li>n8n</li></ul>
+            <span class="project-link">Read case study <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
           </a>
           <div class="case" id="agents">
             <h4>The manual workload</h4>
@@ -141,11 +158,12 @@
           <a href="#variants" class="case-link">
             <div class="cover peach">
               <img src="variants.svg" width="480" height="300" alt="">
-              <span class="circle"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
             </div>
             <div class="meta">Wayvia <span>/</span> Retail data</div>
             <h3>Direct links to product variants</h3>
-            <p>Generating direct URLs for individual variants on multi-product pages saved an estimated 90% of the time.</p>
+            <p>My workflow cut the time to generate direct variant URLs by an estimated 90%.</p>
+            <ul class="tags"><li>URL generation</li><li>Automation</li></ul>
+            <span class="project-link">Read case study <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
           </a>
           <div class="case" id="variants">
             <h4>One page, multiple products</h4>
@@ -166,11 +184,12 @@
               <svg viewBox="0 0 100 100" class="line-art" aria-hidden="true">
                 <path d="M21 18h49a9 9 0 0 1 9 9v55H30a9 9 0 0 1-9-9zm0 55a9 9 0 0 1 9-9h49M54 18v27l8-6 8 6V18M32 36h11m-11 9h11"/>
               </svg>
-              <span class="circle"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
             </div>
-            <div class="meta">Aug – Sep 2023 <span>/</span> GitHub</div>
+            <div class="meta">Aug – Sep 2023</div>
             <h3>Forkify</h3>
-            <p>A recipe search app with bookmarks, custom recipes and local storage. I used JavaScript, SCSS, HTML and a recipe API.</p>
+            <p>Search a recipe API, bookmark favorites and save custom recipes in local storage.</p>
+            <ul class="tags"><li>JavaScript</li><li>SCSS</li><li>HTML</li></ul>
+            <span class="project-link">View on GitHub <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
           </a>
         </article>
         <article class="project">
@@ -179,11 +198,12 @@
               <svg viewBox="0 0 100 100" class="line-art" aria-hidden="true">
                 <path d="m15 32 22-8m26 0 22 7v47l-23-8-24 8-23-8V32m23 46V55m24 15V55M50 57S34 41 34 30a16 16 0 1 1 32 0c0 11-16 27-16 27Z"/><circle cx="50" cy="30" r="6"/>
               </svg>
-              <span class="circle"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
             </div>
-            <div class="meta">Jun – Aug 2023 <span>/</span> GitHub</div>
+            <div class="meta">Jun – Aug 2023</div>
             <h3>Mapty</h3>
-            <p>A running and cycling tracker built with Leaflet, JavaScript, HTML, CSS and an API. Map markers show workouts, and local storage keeps the records.</p>
+            <p>Log runs and bike rides, see each workout on a map and keep a local history.</p>
+            <ul class="tags"><li>JavaScript</li><li>Leaflet</li><li>CSS</li><li>HTML</li><li>API</li></ul>
+            <span class="project-link">View on GitHub <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
           </a>
         </article>
         <article class="project">
@@ -192,11 +212,12 @@
               <svg viewBox="0 0 100 100" class="line-art" aria-hidden="true">
                 <path d="M18 18h44a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H32L19 67V56h-1a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Zm21 38v10a6 6 0 0 0 6 6h23l13 11V72h2a6 6 0 0 0 6-6V43a6 6 0 0 0-6-6H68m-42-5h25M26 42h16"/>
               </svg>
-              <span class="circle"><svg aria-hidden="true"><use href="#diagonal"/></svg></span>
             </div>
-            <div class="meta">Feb – Mar 2023 <span>/</span> GitHub</div>
+            <div class="meta">Feb – Mar 2023</div>
             <h3>Direct Messaging System</h3>
-            <p>A Python and Tkinter chat app with a local socket server. It supports user profiles and stores message histories in JSON.</p>
+            <p>A chat app with user profiles, a local socket server and message histories stored in JSON.</p>
+            <ul class="tags"><li>Python</li><li>Tkinter</li><li>JSON</li></ul>
+            <span class="project-link">View on GitHub <svg aria-hidden="true"><use href="#diagonal"/></svg></span>
           </a>
         </article>
       </div>
@@ -204,68 +225,58 @@
 
     <section class="block" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <article class="entry">
-        <div class="organization">
-          <h3><a href="https://wayvia.com/">Wayvia <svg aria-hidden="true"><use href="#diagonal"/></svg></a></h3>
-          <p>Previously Pricespider</p>
-          <p>Irvine, CA · Hybrid</p>
-        </div>
-        <div class="positions">
-          <section class="position">
-            <div class="job-head">
-              <h4>AI Engineer II</h4>
-              <p class="date">Jul 2026 – Present</p>
-            </div>
-            <p>My work spans the path from an AI shopping answer to a specific product. I built a proof of concept to measure brand visibility in those answers and a workflow to link directly to product variants.</p>
-            <p>For retail widgets, I built an agent that compares framework versions and gives evidence for its recommendations. I extended a separate n8n agent to vet multiple retailers, search for a brand’s products and document the evidence in a report.</p>
-            <p>An audit I built checks widget claims against retailer evidence and flags discrepancies by SKU and ZIP code. I built an automated web selector generator for thousands of domains, reducing manual effort by <strong>80%</strong>.</p>
-          </section>
-          <section class="position">
-            <div class="job-head">
-              <h4>Data Engineer I</h4>
-              <p class="date">Sep 2025 – Jun 2026</p>
-            </div>
-            <p>I built three production AI agent systems and designed workflows connecting Jira, BigQuery, Looker and Slack. I also integrated language models with Slack and Salesforce using internal data, cutting customer service inquiry resolution time from 30 minutes or more to under 30 seconds.</p>
-            <p>I automated pipelines that ingested more than 1 TB of data daily from multiple retailers, reducing manual processing time by 70%.</p>
-          </section>
-          <section class="position">
-            <div class="job-head">
-              <h4>Software Engineer Intern</h4>
-              <p class="date">Oct 2024 – Aug 2025</p>
-            </div>
-          </section>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="organization">
-          <h3><a href="https://lantronix.com">Lantronix <svg aria-hidden="true"><use href="#diagonal"/></svg></a></h3>
-          <p>Irvine, CA · Hybrid</p>
-        </div>
-        <div class="positions">
-          <div class="job-head">
-            <h4>Software Engineer Intern</h4>
-            <p class="date">Feb – Sep 2024</p>
+      <ol class="timeline" role="list">
+        <li>
+          <p class="date">Jul 2026 – Present</p>
+          <div class="job">
+            <h3>AI Engineer II</h3>
+            <p class="employer"><a href="https://wayvia.com/">Wayvia <svg aria-hidden="true"><use href="#diagonal"/></svg></a> <span>Previously Pricespider · Irvine, CA · Hybrid</span></p>
+            <h4>Brand visibility in AI shopping</h4>
+            <p>I owned a proof of concept for measuring how brands appear in AI shopping answers. I built it from scratch to capture responses from ChatGPT and Gemini automatically and score each one for brand visibility. I published evidence viewers for <strong>over 170 brands</strong> so the answers behind the scores could be reviewed.</p>
+            <h4>Product links and web selectors</h4>
+            <p>When a retailer lists several products on one page, a link to that page may leave a shopper searching for the right variant. I built a workflow that generates direct URLs for individual variants. My goal was to eliminate the manual work of creating those links. The workflow saved <strong>an estimated 90% of that time</strong>.</p>
+            <p>I also built an automated web selector generator for thousands of domains, reducing manual effort by <strong>80%</strong>.</p>
+            <h4>Retail agents and data quality</h4>
+            <p>For retail widgets, I built an AI agent that compares versions of the widget framework and shows the evidence behind its recommendations.</p>
+            <p>To check the accuracy of widget data, I built an audit that compares what a widget reports with evidence from the retailer. It flags discrepancies by SKU and ZIP code.</p>
+            <p>I extended a separate n8n AI agent to vet multiple retailers and search for a brand’s products. The agent generates reports that include the evidence behind its findings.</p>
           </div>
-          <p>I developed at least 100 test cases and debugged network errors using Go, Linux, TCP/IP and Wireshark. I evaluated AI tools for generating tests, improving testing efficiency by 50%.</p>
-          <p>Over six months, bug reports fell by 15% and test coverage reached 60%.</p>
-        </div>
-      </article>
-
-      <article class="entry">
-        <div class="organization">
-          <h3>Artificial Intelligence at UCI</h3>
-          <p>Irvine, CA · On-site</p>
-        </div>
-        <div class="positions">
-          <div class="job-head">
-            <h4>AI/ML Undergraduate Research Member</h4>
-            <p class="date">Sep 2023 – Jun 2024</p>
+        </li>
+        <li>
+          <p class="date">Sep 2025 – Jun 2026</p>
+          <div class="job">
+            <h3>Data Engineer I</h3>
+            <p class="employer"><a href="https://wayvia.com/">Wayvia <svg aria-hidden="true"><use href="#diagonal"/></svg></a> <span>Irvine, CA · Hybrid</span></p>
+            <p>I built three production AI agent systems for QA and analysis. I also integrated language models with Slack and Salesforce using internal data, cutting customer service resolution time from at least 30 minutes to <strong>under 30 seconds</strong>.</p>
+            <p>I automated pipelines that ingested over <strong>1 TB daily</strong> from multiple retailers, reducing manual processing time by 70%.</p>
           </div>
-          <p>How can machine learning remove noise from vehicle trajectories? I researched methods for smoothing the data and used Jupyter Notebook to visualize raw, re-extracted and exponentially smoothed trajectories side by side.</p>
-          <p>I published the findings through UCI’s <a class="inline-link" href="https://urop.uci.edu">Undergraduate Research Opportunities Program</a> and presented them at a UCLA event.</p>
-        </div>
-      </article>
+        </li>
+        <li>
+          <p class="date">Oct 2024 – Aug 2025</p>
+          <div class="job">
+            <h3>Software Engineer Intern</h3>
+            <p class="employer"><a href="https://wayvia.com/">Wayvia <svg aria-hidden="true"><use href="#diagonal"/></svg></a> <span>Irvine, CA · Hybrid</span></p>
+          </div>
+        </li>
+        <li>
+          <p class="date">Feb 2024 – Sep 2024</p>
+          <div class="job">
+            <h3>Software Engineer Intern</h3>
+            <p class="employer"><a href="https://lantronix.com">Lantronix <svg aria-hidden="true"><use href="#diagonal"/></svg></a> <span>Irvine, CA · Hybrid</span></p>
+            <p>I developed at least 100 test cases and debugged network errors using Go, Linux, TCP/IP and Wireshark. I evaluated AI tools for test generation, improving testing efficiency by <strong>50%</strong>.</p>
+            <p>Over six months, bug reports fell by 15% and test coverage reached 60%.</p>
+          </div>
+        </li>
+        <li>
+          <p class="date">Sep 2023 – Jun 2024</p>
+          <div class="job">
+            <h3>AI/ML Undergraduate Research Member</h3>
+            <p class="employer">Artificial Intelligence at UCI <span>Irvine, CA · On-site</span></p>
+            <p>I studied how machine learning can remove noise from vehicle trajectories. In Jupyter Notebook, I compared raw, re-extracted and exponentially smoothed trajectories.</p>
+            <p>I published the findings through UCI’s <a class="inline-link" href="https://urop.uci.edu">Undergraduate Research Opportunities Program</a> and presented them at a UCLA event.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="block" id="education" aria-labelledby="education-title">
@@ -336,6 +347,41 @@
         <ul class="tools">
           <li>Node.js</li><li>React</li><li>Angular</li><li>Docker</li><li>Git</li><li>Google Cloud Platform</li><li>AWS</li><li>Linux</li><li>Looker Studio</li><li>Jira</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="block" id="accomplishments" aria-labelledby="accomplishments-title">
+      <h2 id="accomplishments-title">Accomplishments</h2>
+      <p class="ventures-intro">I competed with two teams in the <strong>Stella Zhang New Venture Competition</strong> at UC Irvine. Both teams earned second place.</p>
+      <div class="ventures">
+        <article>
+          <figure>
+            <img src="photos/bagit-team.png" width="1280" height="960" loading="lazy" alt="The BagIt team on stage holding a large second-place check in front of their presentation slide.">
+          </figure>
+          <div class="result">
+            <h3>BagIt</h3>
+            <span><svg aria-hidden="true"><use href="#cup"/></svg>2nd place</span>
+          </div>
+          <p>I co-founded BagIt, and our team went from the first idea to the competition stage in about four to five months. Together we developed the concept, wrote a concept paper and put together a pitch deck.</p>
+          <p>I’ve always been drawn to business and entrepreneurship alongside computer science. Working on the pitch with my team and our coach taught me more about starting a venture than I’d expected.</p>
+        </article>
+        <article>
+          <figure>
+            <img src="photos/serveasy-stage.png" width="1280" height="820" loading="lazy" alt="Five ServEasy teammates wearing blue hard hats present on stage to the judges and audience.">
+          </figure>
+          <div class="result">
+            <h3>ServEasy</h3>
+            <span><svg aria-hidden="true"><use href="#cup"/></svg>2nd place</span>
+          </div>
+          <p>I worked with four teammates on ServEasy, a platform designed to make it easier for consumers to connect with service providers. We spent months working through successive versions of the idea.</p>
+          <p>Our coaches and mentors supported us as we refined the platform. We reached the Grand Finale at UC Irvine, where we presented ServEasy together.</p>
+          <details class="team-photo">
+            <summary>ServEasy team photo <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <figure>
+              <img src="photos/serveasy-team.png" width="1280" height="951" loading="lazy" alt="The five ServEasy teammates posing together for a group selfie.">
+            </figure>
+          </details>
+        </article>
       </div>
     </section>
   </main>
