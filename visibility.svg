@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#ecf0ff" stop-opacity=".91"/><stop offset="1" stop-color="#8aa3ff" stop-opacity=".89"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#c6d5ff"/><stop offset=".04" stop-color="#93adff"/><stop offset=".47" stop-color="#456aff"/><stop offset=".51" stop-color="#204ae4"/><stop offset=".94" stop-color="#2546dc"/><stop offset="1" stop-color="#7098ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".4" y1="0" x2=".6" y2="1">
+      <stop stop-color="#678bff"/><stop offset="1" stop-color="#1236df"/>
+    </linearGradient>
+    <pattern id="grid" width="96" height="48" patternUnits="userSpaceOnUse">
+      <path d="m0 0 96 48m0-48L0 48" stroke="#3550da" opacity=".16" stroke-width=".9"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <g id="layer" stroke-linejoin="round">
+      <path d="m96 100 144-58 144 58v9q0 5-9 10l-117 59q-18 9-36 0l-117-59q-9-5-9-10Z" stroke="#395df6" fill="url(#side)"/>
+      <path d="M222 27q18-9 36 0l117 59q18 9 0 18l-117 59q-18 9-36 0l-117-59q-18-9 0-18Z" transform="translate(0 5)" fill="url(#surface)" stroke="#fff" stroke-width="1.75"/>
+      <path d="M104 104 224 164Q240 172 256 164L376 104" stroke="#fcffff" opacity=".9" stroke-width="1.6"/>
+    </g>
+    <path id="star" d="M0-51C7-15 17-7 61 0 17 7 7 15 0 51-7 15-17 7-61 0-17-7-7-15 0-51Z"/>
+  </defs>
+  <rect width="480" height="300" fill="url(#grid)"/>
+  <path d="M-10 124 240 249 490 124M0 220 440 0M40 0 480 220" stroke="#4962da" stroke-dasharray="5 6" opacity=".53"/>
+  <path d="M92 197 240 119 387 203 240 279Z" fill="#3b57e4" opacity=".42" filter="url(#blur)"/>
+  <path d="M96 54v183m288-183v183M240 0v300" stroke="#3557d8" stroke-dasharray="4 5" opacity=".55"/>
+  <use href="#layer" y="88"/>
+  <path d="m113 155 127-59 128 59-128 68Z" fill="#1d42e9" opacity=".6" filter="url(#blur)"/>
+  <use href="#layer" y="44"/>
+  <path d="m113 110 127-59 128 59-128 68Z" fill="#2648e4" opacity=".55" filter="url(#blur)"/>
+  <use href="#layer"/>
+  <g transform="translate(233 102) scale(1 .77)" fill="url(#blue)">
+    <use href="#star"/><use href="#star" transform="translate(46 -35) scale(.39)"/>
+    <use href="#star" transform="translate(-52 19) scale(.23)"/>
+  </g>
+  <g fill="#3151e1">
+    <circle cx="48" cy="148" r="3"/><circle cx="432" cy="148" r="3"/><circle cx="240" cy="285" r="3"/>
+  </g>
+</svg>

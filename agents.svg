@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="top" x1=".2" y1="0" x2=".5" y2="1">
+      <stop stop-color="#effff9"/><stop offset="1" stop-color="#78e9dc"/>
+    </linearGradient>
+    <linearGradient id="light" x1="1" y1="0" x2=".35" y2="1">
+      <stop stop-color="#bbffed"/><stop offset=".73" stop-color="#4ed3c1"/><stop offset="1" stop-color="#24b5a2"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1=".65" x2="1" y2=".35">
+      <stop stop-color="#03958d"/><stop offset=".67" stop-color="#03b4a2"/><stop offset="1" stop-color="#15ccae"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="0" x2=".2" y2="1">
+      <stop stop-color="#15c7ad"/><stop offset="1" stop-color="#007970"/>
+    </linearGradient>
+    <pattern id="grid" width="96" height="48" patternUnits="userSpaceOnUse">
+      <path d="m0 0 96 48m0-48L0 48" stroke="#0c8b78" opacity=".19" stroke-width=".9"/>
+    </pattern>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <g id="cube" stroke-linejoin="round">
+      <path d="m-66 74 66-32 66 32-66 37Z" fill="#017666" opacity=".52" filter="url(#blur)"/>
+      <path d="M-68 0v64q0 5 5 8l58 29q5 2.5 10 0l58-29q5-3 5-8V0Z" fill="url(#shade)" stroke="#0a9883"/>
+      <path d="M-68 0v64q0 5 5 8l58 29 5 1V32Z" fill="url(#light)"/>
+      <path d="M0 33v68" stroke="#beffed" stroke-width="1.8"/>
+      <path d="M-63-5-7-33q7-3.5 14 0l56 28q10 5 0 10L7 33q-7 3.5-14 0L-63 5q-10-5 0-10Z" fill="url(#top)" stroke="#fff" stroke-width="1.8"/>
+      <path d="M-46 0 0-23 46 0 0 23Z" stroke="#2cb19e" stroke-width="1.4"/>
+      <path d="M-30 0 0-15 30 0 0 15Z" fill="url(#inside)"/>
+      <path d="m-54 43 18 9m-18 1 11 5" stroke="#dffff0" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="480" height="300" fill="url(#grid)"/>
+  <path d="M0 240 480 0M0 0l480 240M0 98l406 203M74 301 480 98M240 0v300" stroke="#008673" stroke-dasharray="5 6" opacity=".56"/>
+  <g stroke="#008576" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m111 185 129 65 129-65m-258 0V116l129-65 129 65v69"/>
+    <path d="M240 250v-88M116 185l124-62 124 62" stroke-dasharray="3 6"/>
+  </g>
+  <g fill="#008a7d">
+    <circle cx="158" cy="93" r="4"/><circle cx="322" cy="93" r="4"/>
+    <circle cx="240" cy="250" r="6" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="177" cy="218" r="4"/><circle cx="303" cy="218" r="4"/>
+  </g>
+  <use href="#cube" transform="translate(240 70) scale(1.17)"/>
+  <use href="#cube" transform="translate(111 153) scale(.85)"/>
+  <use href="#cube" transform="translate(369 153) scale(.85)"/>
+</svg>
