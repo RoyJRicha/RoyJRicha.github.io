@@ -154,11 +154,10 @@ strong { color: var(--ink); }
   min-height: 42px;
   font: .82rem/1.45 var(--mono);
   color: var(--muted);
-  text-transform: uppercase;
   letter-spacing: .065em;
 }
 .agent-caption, #agent-cue { align-items: center; column-gap: clamp(10px, 3cqi, 18px); }
-.agent-caption { display: flex; flex-wrap: wrap; row-gap: 4px; color: var(--ink); }
+.agent-caption { display: flex; flex-wrap: wrap; row-gap: 4px; color: var(--ink); text-transform: uppercase; }
 #agent-cue { display: grid; grid-template-columns: auto minmax(0, 1fr); color: var(--deep-blue); }
 #agent-cue span { grid-area: 1 / 2; visibility: hidden; }
 #agent-cue .current { visibility: visible; }
