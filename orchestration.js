@@ -8,13 +8,13 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const caption = document.getElementById('agent-cue');
   const beats = [
-    {word: 'Context', cue: 'Product data', width: 382, tilt: .31,
+    {word: 'Context', cue: 'User prompt', width: 382, tilt: .31,
       seams: [-179,-110,-44,30,99,171], top: [-110,-134,-159,-136,-111], bottom: [110,134,159,136,111]},
     {word: 'Search', cue: 'Tool call', width: 351, tilt: .22,
       seams: [-167,-135,-95,15,74,154], top: [-113,-133,-155,-118,-83], bottom: [80,104,132,148,118]},
-    {word: 'Verify', cue: 'Retailer evidence', width: 312, tilt: .365,
+    {word: 'Verify', cue: 'Validation', width: 312, tilt: .365,
       seams: [-158,-88,-14,56,117,159], top: [-79,-109,-142,-160,-129], bottom: [131,154,130,105,77]},
-    {word: 'Result', cue: 'Evidence report', width: 338, tilt: .24,
+    {word: 'Result', cue: 'Final response', width: 338, tilt: .24,
       seams: [-154,-121,-85,22,86,150], top: [-108,-122,-141,-132,-118], bottom: [107,122,141,132,118]}
   ];
   const ink = '#101422';
