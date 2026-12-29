@@ -146,7 +146,7 @@ strong { color: var(--ink); }
 .tl { left: 0; top: 2%; }
 .tr { right: 0; top: 2%; }
 .bl { left: 0; bottom: 2%; }
-#knot { display: block; width: 100%; height: auto; }
+#neural-glyph { display: block; width: 100%; height: auto; }
 .circle { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; }
 #motion { position: absolute; bottom: 0; right: 0; border: 1px solid #c9cbd0; background: var(--paper); }
 #motion svg { stroke-width: 2.4; }
